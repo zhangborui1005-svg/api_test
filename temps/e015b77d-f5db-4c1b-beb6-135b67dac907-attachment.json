@@ -1,0 +1,17 @@
+{
+  "method": "POST",
+  "url": "http://116.62.63.211/shop/api.php",
+  "json": {
+    "buy_type": "goods",
+    "goods_id": 3,
+    "spec": [],
+    "stock": 1
+  },
+  "params": {
+    "application": "app",
+    "application_client_type": "android",
+    "token": "3f54b4c667f9eec7d610a65e2c563efa",
+    "s": "buy/index"
+  },
+  "timeout": 10
+}

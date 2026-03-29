@@ -1,0 +1,8 @@
+INFO     test_api:test_api.py:32 Start case: add_goods_to_cart_success
+INFO     commons.request_util:request_util.py:103 Request method: POST
+INFO     commons.request_util:request_util.py:104 Request url: http://116.62.63.211/shop/api.php
+INFO     commons.request_util:request_util.py:105 Request detail: {"json": {"goods_id": 3, "stock": 2}, "params": {"application": "app", "application_client_type": "android", "token": "3f54b4c667f9eec7d610a65e2c563efa", "s": "cart/save"}, "timeout": 10}
+INFO     commons.request_util:request_util.py:109 Response status_code: 200
+INFO     commons.request_util:request_util.py:110 Response headers: {'Connection': 'close', 'Transfer-Encoding': 'chunked', 'Content-Type': 'application/json; charset=utf-8', 'Date': 'Sun, 29 Mar 2026 03:45:06 GMT', 'Server': 'nginx/1.24.0 (Ubuntu)', 'Set-Cookie': 'PHPSESSID=2606278d05687bf5b0162283a7f860db; expires=Sun, 29 Mar 2026 04:45:06 GMT; Max-Age=3600; path=/'}
+INFO     commons.request_util:request_util.py:111 Response body: {"msg":"加入成功","code":0,"data":6}
+INFO     test_api:test_api.py:46 Finish case: add_goods_to_cart_success

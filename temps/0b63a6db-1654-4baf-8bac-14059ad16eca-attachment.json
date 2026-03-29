@@ -1,0 +1,15 @@
+{
+  "method": "POST",
+  "url": "http://116.62.63.211/shop/api.php",
+  "json": {
+    "goods_id": 3,
+    "stock": 2
+  },
+  "params": {
+    "application": "app",
+    "application_client_type": "android",
+    "token": "3f54b4c667f9eec7d610a65e2c563efa",
+    "s": "cart/save"
+  },
+  "timeout": 10
+}

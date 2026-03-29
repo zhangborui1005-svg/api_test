@@ -1,0 +1,191 @@
+# 这是“数据驱动”的接口测试文件。
+# 你可以把每个 - 开头的块理解成一条完整的测试用例。
+#
+# 一条用例里最常见的字段有：
+# id        : 用例唯一标识
+# title     : 用例标题
+# request   : 请求信息（method/url/params/json/files 等）
+# extract   : 从响应中提取变量，给后续接口复用
+# validate  : 响应断言规则
+# db_validate : 数据库断言规则（可选）
+#
+# 用例之间的关联通常通过 {{变量名}} 完成，例如：
+# goods_id: "{{goods_id}}"
+# id: "{{order_id}}"
+
+# Optional database assertion example:
+# db_validate:
+#   - sql: SELECT COUNT(1) AS total FROM your_table WHERE id='{{order_id}}'
+#     expected:
+#       total: 1
+# Optional regex extraction example:
+# extract:
+#   csrf_token:
+#     regex: 'name="csrf_token" value="(.*?)"'
+#     source: text
+
+- id: index_index
+  epic: ecommerce_api_project
+  feature: home_module
+  story: index_list_api
+  title: index_list_success
+  request:
+    # 请求方法
+    method: POST
+    # 相对路径，会自动和 config.yaml 里的 base_url 拼接
+    url: /shop/api.php
+    params:
+      # s 通常表示具体访问哪个接口
+      s: index/index
+  validate:
+    - status_code: 200
+    - equals:
+        jsonpath: $.code
+        expected: 0
+
+- id: user_login
+  epic: ecommerce_api_project
+  feature: user_module
+  story: user_login_api
+  title: user_login_success_and_extract_token
+  request:
+    method: POST
+    url: /shop/api.php
+    params:
+      s: user/login
+    json:
+      accounts: baili
+      pwd: baili123
+      type: username
+  extract:
+    # 把登录返回的 token 保存到 extract.yaml，后面的接口可自动复用
+    token:
+      jsonpath: $.data.token
+  validate:
+    - status_code: 200
+    - equals:
+        jsonpath: $.code
+        expected: 0
+    - not_empty:
+        jsonpath: $.data.token
+
+- id: goods_detail
+  epic: ecommerce_api_project
+  feature: goods_module
+  story: goods_detail_api
+  title: goods_detail_success_and_extract_goods_info
+  request:
+    method: POST
+    url: /shop/api.php
+    params:
+      s: goods/detail
+    json:
+      goods_id: 3
+  extract:
+    # 提取商品 id 和标题，后续购物车、下单等接口会继续使用
+    goods_id:
+      jsonpath: $.data.goods.id
+    goods_title:
+      jsonpath: $.data.goods.title
+  validate:
+    - status_code: 200
+    - equals:
+        jsonpath: $.code
+        expected: 0
+    - equals:
+        jsonpath: $.data.goods.id
+        expected: 3
+    - contains:
+        jsonpath: $.data.goods.title
+        expected: Samsung
+
+- id: cart_save
+  epic: ecommerce_api_project
+  feature: cart_module
+  story: cart_save_api
+  title: add_goods_to_cart_success
+  request:
+    method: POST
+    url: /shop/api.php
+    params:
+      s: cart/save
+    json:
+      # "{{goods_id}}" 会在运行时替换成前面提取到的真实商品 id
+      goods_id: "{{goods_id}}"
+      stock: 2
+  validate:
+    - status_code: 200
+    - equals:
+        jsonpath: $.code
+        expected: 0
+
+- id: buy_index
+  epic: ecommerce_api_project
+  feature: order_module
+  story: buy_index_api
+  title: confirm_order_success
+  request:
+    method: POST
+    url: /shop/api.php
+    params:
+      s: buy/index
+    json:
+      buy_type: goods
+      goods_id: "{{goods_id}}"
+      spec: []
+      stock: 1
+  validate:
+    - status_code: 200
+    - equals:
+        jsonpath: $.code
+        expected: 0
+
+- id: order_index
+  epic: ecommerce_api_project
+  feature: order_module
+  story: order_index_api
+  title: order_list_success_and_extract_order_id
+  request:
+    method: POST
+    url: /shop/api.php
+    params:
+      s: order/index
+    json: {}
+  extract:
+    # 从订单列表的第一条数据里提取订单 id，给订单详情接口使用
+    order_id:
+      jsonpath: $.data.data[0].id
+  validate:
+    - status_code: 200
+    - equals:
+        jsonpath: $.code
+        expected: 0
+    - not_empty:
+        jsonpath: $.data.data[0].id
+
+- id: order_detail
+  epic: ecommerce_api_project
+  feature: order_module
+  story: order_detail_api
+  title: order_detail_success
+  request:
+    method: POST
+    url: /shop/api.php
+    params:
+      s: order/detail
+    json:
+      id: "{{order_id}}"
+  validate:
+    - status_code: 200
+    - equals:
+        jsonpath: $.code
+        expected: 0
+    - equals:
+        jsonpath: $.data.data.id
+        expected: "{{order_id}}"
+    - equals:
+        jsonpath: $.data.data.items[0].goods_id
+        expected: "{{goods_id}}"
+    - equals:
+        jsonpath: $.data.data.items_count
+        expected: 1

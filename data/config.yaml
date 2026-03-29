@@ -1,0 +1,39 @@
+# 这是整个项目的全局配置文件。
+# 你可以把它理解成“框架级别的默认设置”。
+
+project:
+  # 项目名称，主要用于报告展示。
+  name: ecommerce_api_project
+
+request:
+  # 如果测试用例里 url 写的是相对路径，就会自动拼到这个 base_url 后面。
+  base_url: http://116.62.63.211
+
+  # 默认超时时间，单位是秒。
+  timeout: 10
+
+  # 每个请求都会自动带上的公共参数。
+  public_params:
+    application: app
+    application_client_type: android
+
+  # 这些参数会尝试从 data/extract.yaml 中读取，再自动拼到每个请求上。
+  # 典型用法：登录接口提取 token，后续接口自动带 token。
+  dynamic_public_params:
+    - token
+
+extract:
+  # 提取变量保存位置。
+  file: data/extract.yaml
+
+mysql:
+  # 是否启用数据库功能。
+  # 如果是 false，db_validate / setup_sql / teardown_sql 都不能使用。
+  enabled: false
+  host: 127.0.0.1
+  port: 3306
+  user: root
+  password: "123456"
+  database: shopxo
+  charset: utf8mb4
+  autocommit: true

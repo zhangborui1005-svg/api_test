@@ -1,0 +1,165 @@
+{
+  "msg": "success",
+  "code": 0,
+  "data": {
+    "goods_list": [
+      {
+        "id": 1,
+        "name": "默认仓库",
+        "alias": "上海仓",
+        "lng": "121.5140560000",
+        "lat": "31.1023570000",
+        "province": 9,
+        "city": 152,
+        "county": 1896,
+        "address": "浦江科技广场",
+        "icon": "http://116.62.63.211/shop/public/static/common/images/default-warehouse-icon.png",
+        "url": "",
+        "province_name": "上海市",
+        "city_name": "闵行区",
+        "county_name": "浦江镇",
+        "goods_items": [
+          {
+            "id": 3,
+            "goods_id": 3,
+            "title": "Samsung/三星 SM-G8508S GALAXY Alpha四核智能手机 新品 闪耀白",
+            "images": "http://116.62.63.211/shop/public/static/upload/images/goods/2019/01/14/1547451909951171.jpg",
+            "inventory_unit": "步",
+            "buy_min_number": 1,
+            "buy_max_number": 0,
+            "model": "",
+            "price_container": {
+              "price": 0,
+              "min_price": 0,
+              "max_price": 0,
+              "original_price": 0,
+              "min_original_price": 0,
+              "max_original_price": 0
+            },
+            "goods_url": "http://116.62.63.211/shop/goods/index/id/3.html",
+            "images_old": "/static/upload/images/goods/2019/01/14/1547451909951171.jpg",
+            "show_field_original_price_text": "原价",
+            "show_field_price_text": "价格",
+            "plugins_view_panel_data": [],
+            "plugins_view_icon_data": [],
+            "spec": "",
+            "inventory": 2193807,
+            "price": 3888,
+            "original_price": 6866,
+            "spec_weight": "0",
+            "spec_coding": "",
+            "spec_barcode": "",
+            "extends": null,
+            "stock": "1",
+            "total_price": "3888.00"
+          }
+        ],
+        "order_base": {
+          "total_price": "3888.00",
+          "actual_price": "3888.00",
+          "preferential_price": 0,
+          "increase_price": 0,
+          "goods_count": 1,
+          "spec_weight_total": 0,
+          "buy_count": 1,
+          "address": {
+            "id": 44239,
+            "alias": "aa",
+            "name": "z",
+            "tel": "15700971945",
+            "province": 1,
+            "city": 37,
+            "county": 567,
+            "address": "a",
+            "lng": "0.0000000000",
+            "lat": "0.0000000000",
+            "is_default": true,
+            "idcard_name": "",
+            "idcard_number": "",
+            "idcard_front": "",
+            "idcard_back": "",
+            "province_name": "北京市",
+            "city_name": "东城区",
+            "county_name": "东华门街道",
+            "idcard_front_old": "",
+            "idcard_back_old": ""
+          },
+          "extraction_address": [],
+          "site_model": 0,
+          "common_site_type": 4,
+          "extension_data": []
+        }
+      }
+    ],
+    "payment_list": [
+      {
+        "id": 1,
+        "logo": "",
+        "name": "货到付款",
+        "sort": 0,
+        "payment": "DeliveryPayment",
+        "apply_terminal_old": [
+          "pc",
+          "h5",
+          "ios",
+          "android",
+          "weixin",
+          "alipay",
+          "baidu",
+          "toutiao",
+          "qq"
+        ],
+        "logo_old": ""
+      },
+      {
+        "id": 4,
+        "logo": "",
+        "name": "支付宝",
+        "sort": 0,
+        "payment": "Alipay",
+        "apply_terminal_old": [
+          "pc",
+          "h5",
+          "ios",
+          "android"
+        ],
+        "logo_old": ""
+      }
+    ],
+    "base": {
+      "total_price": "3888.00",
+      "actual_price": "3888.00",
+      "preferential_price": 0,
+      "increase_price": 0,
+      "goods_count": 1,
+      "spec_weight_total": 0,
+      "buy_count": 1,
+      "address": {
+        "id": 44239,
+        "alias": "aa",
+        "name": "z",
+        "tel": "15700971945",
+        "province": 1,
+        "city": 37,
+        "county": 567,
+        "address": "a",
+        "lng": "0.0000000000",
+        "lat": "0.0000000000",
+        "is_default": true,
+        "idcard_name": "",
+        "idcard_number": "",
+        "idcard_front": "",
+        "idcard_back": "",
+        "province_name": "北京市",
+        "city_name": "东城区",
+        "county_name": "东华门街道",
+        "idcard_front_old": "",
+        "idcard_back_old": ""
+      },
+      "extraction_address": [],
+      "site_model": 0,
+      "common_site_type": 4
+    },
+    "common_site_type": 4
+  }
+}

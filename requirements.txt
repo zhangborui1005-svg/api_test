@@ -1,0 +1,12 @@
+pytest
+pytest-html
+pytest-xdist
+pytest-order
+pytest-rerunfailures
+pytest-base_url
+allure-pytest
+deepdiff
+requests
+PyYAML
+jsonpath
+PyMySQL

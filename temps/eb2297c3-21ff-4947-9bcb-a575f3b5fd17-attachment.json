@@ -1,0 +1,10 @@
+{
+  "method": "POST",
+  "url": "http://116.62.63.211/shop/api.php",
+  "params": {
+    "application": "app",
+    "application_client_type": "android",
+    "s": "index/index"
+  },
+  "timeout": 10
+}

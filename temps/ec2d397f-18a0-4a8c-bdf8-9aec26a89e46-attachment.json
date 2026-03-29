@@ -1,0 +1,15 @@
+{
+  "method": "POST",
+  "url": "http://116.62.63.211/shop/api.php",
+  "json": {
+    "accounts": "baili",
+    "pwd": "baili123",
+    "type": "username"
+  },
+  "params": {
+    "application": "app",
+    "application_client_type": "android",
+    "s": "user/login"
+  },
+  "timeout": 10
+}

@@ -1,0 +1,8 @@
+INFO     commons.request_util:request_util.py:25 请求参数method：POST
+INFO     commons.request_util:request_util.py:25 请求参数url：http://47.107.116.139/phpwind/index.php?m=u&c=login&a=dorun
+INFO     commons.request_util:request_util.py:25 请求参数headers：{'Accept': 'application/json, text/javascript, /; q=0.01', 'X-Requested-With': 'XMLHttpRequest'}
+INFO     commons.request_util:request_util.py:25 请求参数data：{'username': 'tvbQ3Dz5G2', 'password': 'M8Ztj21uYS2U8q', 'csrf_token': '541fb5ec020338bb', 'backurl': 'http://47.107.116.139/phpwind/', 'invite': ''}
+DEBUG    urllib3.connectionpool:connectionpool.py:544 http://47.107.116.139:80 "POST /phpwind/index.php?m=u&c=login&a=dorun HTTP/1.1" 200 None
+INFO     commons.request_util:request_util.py:32 接口状态码:200
+INFO     commons.request_util:request_util.py:33 接口响应头:{'Server': 'nginx', 'Date': 'Fri, 19 Sep 2025 13:57:23 GMT', 'Content-Type': 'text/html; charset=UTF-8', 'Transfer-Encoding': 'chunked', 'Connection': 'keep-alive', 'X-Powered-By': 'PHP/5.6.36', 'Set-Cookie': 'Fgb_lastvisit=1%091758290243%09%2Fphpwind%2Findex.php%3Fm%3Du%26c%3Dlogin%26a%3Ddorun; expires=Sat, 19-Sep-2026 13:57:23 GMT; Max-Age=31536000; path=/', 'Content-Encoding': 'gzip', 'Vary': 'Accept-Encoding'}
+INFO     commons.request_util:request_util.py:34 接口响应体:{"referer":"http%3A%2F%2F47.107.116.139%2Fphpwind%2Findex.php%3Fm%3Du%26c%3Dlogin%26a%3Dwelcome%26_statu%3DbCUyQjkyZ3JSRzB0QyUyRkE2a1FvQkJPMW5NWkRsOU1JTzYzVG9XWXVMOGE1TlZaRkxqOU1nQmZ5OGMzRm5nQ0lUbXN8aHR0cDovLzQ3LjEwNy4xMTYuMTM5L3BocHdpbmQvfA","refresh":false,"state":"success","data":"","html":"","message":[""],"__error":""}

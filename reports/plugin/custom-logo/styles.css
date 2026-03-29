@@ -1,0 +1,14 @@
+.side-nav__brand{
+ background: url('logo.png') no-repeat left center !important;
+ margin-left: 22px;
+ height: 90px;
+ background-size: contain !important;
+ }
+
+ .side-nav__brand-text{
+ display: none;
+ }
+
+.node__parameters {
+    display: none;
+}
